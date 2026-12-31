@@ -1,15 +1,17 @@
 <div align="center">
   <img src="assets/nyx-logo.png" width="100" alt="Логотип Nyx">
   <h1>Nyx</h1>
-  <p>Минималистичный браузер для Windows с акцентом на фокус, приватность и скорость</p>
+  <p>Минималистичный браузер для Windows и Android с акцентом на фокус, приватность и скорость</p>
   <p>
-    <a href="https://github.com/danilkasnf/nyx-browser/releases/latest"><img alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-41454B?labelColor=17181B"></a>
+    <a href="https://github.com/danilkasnf/nyx-browser/releases/tag/v1.0.1"><img alt="Release v1.0.1" src="https://img.shields.io/badge/Release-v1.0.1-41454B?labelColor=17181B"></a>
     <img alt="Windows 10/11 x64" src="https://img.shields.io/badge/Windows-10%2F11%20x64-41454B?labelColor=17181B">
-    <img alt="WebView2" src="https://img.shields.io/badge/Engine-WebView2-41454B?labelColor=17181B">
+    <img alt="Android 8.0+ arm64" src="https://img.shields.io/badge/Android-8.0%2B%20arm64-41454B?labelColor=17181B">
+    <img alt="WebView2 · GeckoView" src="https://img.shields.io/badge/Engine-WebView2%20%C2%B7%20GeckoView-41454B?labelColor=17181B">
     <img alt="Ed25519 Signed Updates" src="https://img.shields.io/badge/Ed25519-Signed%20Updates-41454B?labelColor=17181B">
   </p>
-  <h3><a href="https://github.com/danilkasnf/nyx-browser/releases/latest">Скачать Nyx 1.0.0</a></h3>
-  <p><code>Nyx-1.0.0-Setup.exe</code></p>
+  <h3><a href="https://github.com/danilkasnf/nyx-browser/releases/tag/v1.0.1">Скачать Nyx 1.0.1</a></h3>
+  <p>Windows: <a href="https://github.com/danilkasnf/nyx-browser/releases/download/v1.0.1/Nyx-1.0.1-Setup.exe"><code>Nyx-1.0.1-Setup.exe</code></a><br>
+  Android (arm64-v8a): <a href="https://github.com/danilkasnf/nyx-browser/releases/download/v1.0.1/Nyx-1.0.1.apk"><code>Nyx-1.0.1.apk</code></a></p>
 </div>
 
 ![Nyx в теме Monochrome Obsidian с закреплёнными Wikipedia и Rust и открытой страницей Vite](assets/hero-obsidian.png)
@@ -49,7 +51,7 @@
 - **Фильтры.** Nyx использует EasyList, EasyPrivacy и список Peter Lowe. Для более строгой фильтрации доступен HaGeZi Multi Pro. Можно скрывать баннеры cookie и блокировать UDP для WebRTC.
 - **Соединение.** Nyx сохраняет строгую системную проверку TLS и не устанавливает сторонние корневые сертификаты.
 - **Пароли.** Хранилище зашифровано на устройстве. Доступ подтверждается через Windows Hello.
-- **Синхронизация.** Вкладки, закладки, пароли и содержимое Drop передаются напрямую между устройствами в локальной сети без облачного аккаунта.
+- **Синхронизация.** Вкладки, закладки, пароли и содержимое Drop передаются напрямую между устройствами по Bluetooth и локальной сети без облачного аккаунта.
 
 ## Настройки и обновления
 
@@ -57,30 +59,49 @@
 
 ![Настройки внешнего вида Nyx с выбором темы и параметрами панелей](assets/settings.png)
 
-Перед установкой встроенного обновления Nyx проверяет подпись Ed25519 и сверяет SHA-256 скачанного файла.
+В Windows перед установкой встроенного обновления Nyx проверяет подпись Ed25519 и сверяет SHA-256 скачанного файла.
+
+## Nyx для Android
+
+Nyx работает на **GeckoView**. Встроенные 2K-обои занимают весь домашний экран, от строки состояния до нижней панели. Светлая тема Alabaster и тёмная Monochrome Obsidian совпадают с темами на ПК.
+
+- **Щит.** EasyList, EasyPrivacy и HaGeZi Multi Pro фильтруют запросы. Правила `$popup` блокируют рекламные окна, а очистка ссылок убирает параметры слежения. В Щите можно посмотреть TLS-сертификат сайта. Поддержку пользовательских сертификатов Android можно включить отдельно.
+- **Nyx Drop и локальная синхронизация.** По Bluetooth можно передавать закладки и пароли с ПК, а через Continuum продолжать открытые вкладки на другом устройстве. Drop передаёт файлы напрямую по локальной сети. Облачный аккаунт не нужен.
+- **На каждый день.** Зашифрованные пароли открываются по биометрии. Яндекс Переводчик переводит текст и изображения. Для чтения есть режим без лишних элементов и тёмная тема сайтов, а команды нижнего меню можно выбрать и расставить самому.
 
 ## Установка и первый запуск
 
+### Windows
+
 Нужны Windows 10 или 11 x64 и [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). В Windows 11 этот компонент уже установлен.
 
-1. В [разделе релизов](https://github.com/danilkasnf/nyx-browser/releases/latest) скачайте `Nyx-1.0.0-Setup.exe`.
+1. В [разделе релизов](https://github.com/danilkasnf/nyx-browser/releases/tag/v1.0.1) скачайте `Nyx-1.0.1-Setup.exe`.
 2. Откройте PowerShell в папке с установщиком и выполните команду.
 
    ```powershell
-   Get-FileHash .\Nyx-1.0.0-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Nyx-1.0.1-Setup.exe -Algorithm SHA256
    ```
 
 3. Сравните значение `Hash` с SHA-256 в описании релиза. Регистр букв не важен. Если значения различаются, не запускайте файл.
 
-   **SHA-256 для версии 1.0.0**
+   **SHA-256 для версии 1.0.1**
 
    ```text
-   3b96fcb34106b0f94df185b3cba37f2ff18a20b7cc307f46717a24816d79ccbb
+   1938a3868a5b17877ef1e0276977cae8ce7b53066a50c0a85504d76b7fc3a30e
    ```
 
 4. Запустите установщик. Nyx распространяется как независимая сборка без платного EV-сертификата. Windows SmartScreen может предупредить о малоизвестном приложении. Если вы доверяете источнику и сверили хеш, выберите «Подробнее» → «Выполнить в любом случае».
 
 При первом запуске можно импортировать данные или начать с чистого профиля. Для медиа и полки Drop дополнительные разрешения не нужны. Чтобы видеть системные уведомления в Eclipse, следуйте [инструкции для Windows](docs/ECLIPSE-NOTIFICATIONS.md).
+
+### Android
+
+Нужны Android 8.0 или новее и устройство с архитектурой `arm64-v8a`.
+
+1. Скачайте `Nyx-1.0.1.apk` из [релиза 1.0.1](https://github.com/danilkasnf/nyx-browser/releases/tag/v1.0.1).
+2. Сверьте SHA-256 файла: `6e1b27b2f407639919caa56998680a97410b6a5a1d5e895711409ed8319979de`. На ПК это можно сделать в PowerShell: `Get-FileHash .\Nyx-1.0.1.apk -Algorithm SHA256`.
+3. Для проверки подписи через Android SDK Build Tools выполните `apksigner verify --verbose --print-certs Nyx-1.0.1.apk`. SHA-256 сертификата подписи: `1c0d36a402be434642d520dfc22056c198a5c1c59c71a0e3060da017cd8b3c37`. Если подпись не прошла проверку или хеши не совпали, не устанавливайте файл.
+4. Откройте APK на телефоне. Если Android попросит разрешение на установку из этого источника, дайте его приложению, из которого открыли файл, и подтвердите установку.
 
 ## Горячие клавиши
 
